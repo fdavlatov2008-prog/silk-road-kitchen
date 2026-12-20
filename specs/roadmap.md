@@ -4,9 +4,9 @@ Each phase has its own plan, requirements and validation checklist. Checkmarks t
 
 ## Phase 1 — [Home screen](2026-12-20-home/plan.md)
 
-- [ ] Start a clean Expo Router project without sample routes.
-- [ ] Create the app shell and shared styles.
-- [ ] Add the home page with booking and menu actions.
+- [x] Start a clean Expo Router project without sample routes.
+- [x] Create the app shell and shared styles.
+- [x] Add the home page with booking and menu actions.
 
 ## Phase 2 — [Menu and dish details](2026-12-20-menu/plan.md)
 
