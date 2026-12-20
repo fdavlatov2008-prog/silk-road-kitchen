@@ -1,26 +1,33 @@
 # Roadmap
 
-Phases are small: each one is a slice of the app that can be built, checked
-and merged on its own.
+Each phase has its own plan, requirements and validation checklist. Checkmarks track implementation. See the validation notes for what was exercised.
 
-## Phase 1 — Home screen
-- [ ] Remove the example code of the Expo template (`npm run reset-project`)
-- [ ] Tab bar with Home, Menu and My Bookings
-- [ ] Home screen as in `docs/wireframes/`: restaurant name, photo, opening
-      hours, "Book a table" and "View menu" buttons
+## Phase 1 — [Home screen](2026-12-20-home/plan.md)
 
-## Phase 2 — Menu
-- [ ] Mock data for menu items, following the `MenuItem` class
-- [ ] Menu screen grouped by category, with photo, name and price in UZS
-- [ ] Dish details screen
+- [ ] Start a clean Expo Router project without sample routes.
+- [ ] Create the app shell and shared styles.
+- [ ] Add the home page with booking and menu actions.
 
-## Phase 3 — Book a table
-- [ ] TODO: use your wireframes and the sequence diagram
+## Phase 2 — [Menu and dish details](2026-12-20-menu/plan.md)
 
-## Phase 4 — Pre-order
-- [ ] TODO
+- [ ] Add a typed MenuItem catalog and bundled images.
+- [ ] Group the list by category and open the selected dish.
+- [ ] Implement portion selection and keep the draft while switching tabs.
 
-## Phase 5 — My Bookings
-- [ ] TODO
+## Phase 3 — [Table availability](2026-12-20-tables/plan.md)
 
-Later (not planned yet): online payment, reviews, loyalty points.
+- [ ] Model a table, a guest, a slot and the reservation lifecycle.
+- [ ] Build the date, party and time controls with availability feedback.
+- [ ] Use two-hour seatings and recheck the slot before accepting.
+
+## Phase 4 — [Pre-order and confirmation](2026-12-20-pre-order/plan.md)
+
+- [ ] Build quantity, subtotal and sum functions.
+- [ ] Calculate kitchen start from the longest parallel preparation.
+- [ ] Add review, a table-only path and a numbered confirmation.
+
+## Phase 5 — [My bookings](2026-12-20-bookings/plan.md)
+
+- [ ] Save and restore reservations using AsyncStorage.
+- [ ] Present the reference, table, date, time, guest count, food and status.
+- [ ] Add two-step cancellation. Verify the full flow and offer an offline browser build.
