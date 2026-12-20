@@ -57,7 +57,7 @@ export const s=StyleSheet.create({
   step:{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:22,borderColor:'#D7DCD3',borderWidth:1},
   button:{minHeight:56,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:10,paddingHorizontal:16,paddingVertical:13,backgroundColor:ink,borderWidth:1.4,borderColor:ink,borderRadius:15},
   field:{fontSize:17,color:ink,padding:14,borderRadius:12,minHeight:54,borderWidth:1,borderColor:'#BAC8C1',backgroundColor:'white'},
-  cover:{width:'100%',aspectRatio:1.4,borderRadius:20,backgroundColor:'#E0DCD2'},
+  cover:{width:'100%',height:260,borderRadius:20,backgroundColor:'#E0DCD2'},
   option:{minWidth:72,minHeight:48,padding:10,alignItems:'center',justifyContent:'center',borderRadius:12,borderColor:'#CED5C9',borderWidth:1},
   chosen:{backgroundColor:ink,borderColor:ink},
   wrap:{flexDirection:'row',flexWrap:'wrap',gap:8},
