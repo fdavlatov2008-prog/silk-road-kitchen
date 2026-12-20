@@ -28,6 +28,6 @@ Each phase has its own plan, requirements and validation checklist. Checkmarks t
 
 ## Phase 5 — [My bookings](2026-12-20-bookings/plan.md)
 
-- [ ] Save and restore reservations using AsyncStorage.
-- [ ] Present the reference, table, date, time, guest count, food and status.
-- [ ] Add two-step cancellation. Verify the full flow and offer an offline browser build.
+- [x] Save and restore reservations using AsyncStorage.
+- [x] Present the reference, table, date, time, guest count, food and status.
+- [x] Add two-step cancellation. Verify the full flow and offer an offline browser build.

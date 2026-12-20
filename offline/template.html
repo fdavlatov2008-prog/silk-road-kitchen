@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Silk Road Kitchen</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light;--ink:#153e37;--spice:#a24824;--milk:#fcf9f2;--line:#e2dfd4;--grey:#52665e}
+body{font:16px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#e9e8df;margin:0;color:var(--ink)}
+#app,nav{margin:auto;max-width:480px;background:var(--milk)}#app{position:relative;min-height:100vh;min-height:100dvh;box-shadow:0 0 32px #173a3010}
+main{display:grid;gap:16px;padding:calc(22px + env(safe-area-inset-top)) 20px calc(104px + env(safe-area-inset-bottom));align-content:start}
+h1,h2,p,section,figure{margin:0}h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:600;line-height:1.14;letter-spacing:-1px}h1{font-size:34px}h2{font-size:24px;letter-spacing:-.5px}
+#brand{font-size:clamp(32px,9.6vw,44px);letter-spacing:-1.55px}
+svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+img{display:block;width:100%;object-fit:cover;background:#efe9da}.hero{border-radius:110px 110px 20px 20px;height:clamp(165px,36vh,326px);object-position:50% 54%}
+.eyebrow,.brand{font-size:12px;letter-spacing:1.65px;color:var(--spice);text-transform:uppercase;font-weight:700}
+.brand,.row,.spread,.quantity,header,.pair,.card{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.brand svg{width:26px;height:26px;stroke-width:1.55}
+.row svg,.price{color:var(--spice)}.muted,small{font-size:15px;line-height:1.46;color:var(--grey)}
+button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;min-height:44px}
+button:active{opacity:.66}button:disabled{opacity:.44;cursor:default}:focus-visible{outline:3px solid #ba6b34;outline-offset:2px}
+.btn{width:100%;min-height:56px;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:15px;padding:12px 14px;font-size:18px;font-weight:600;color:white;background:var(--ink);border:1.5px solid var(--ink)}
+.outline{background:transparent;color:var(--ink)}.danger{color:#a63224;border-color:#bc7d6d}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;padding:8px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:3}
+nav button{flex:1;font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;min-height:54px;color:var(--grey)}
+nav button.selected{color:var(--ink)}nav i{position:relative;display:flex;padding:3px 15px;border-radius:20px}nav .selected i{background:#e4eadb}
+nav sup{font-size:11px;position:absolute;right:-5px;top:-2px;min-width:18px;line-height:18px;border-radius:12px;background:var(--spice);color:white;font-style:normal}
+.box,.card{border:1px solid var(--line);background:white;border-radius:17px;padding:16px}.box{display:grid;gap:13px}.card{padding:9px;text-align:left;width:100%;gap:13px}
+.card img{width:86px;height:86px;border-radius:13px}.card>span{display:grid;flex:1;gap:3px}.card svg{margin-right:4px}.detail{border-radius:20px;aspect-ratio:1.34}
+.stack{display:grid;gap:11px}.round{border-radius:50%;min-width:44px;height:44px;border:1px solid #c8d2c6;background:#ffffff55;display:grid;place-items:center}
+.quantity b{min-width:23px;text-align:center}hr{width:100%;margin:0;border:0;border-top:1px solid var(--line)}
+.times{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.choice{border:1px solid #c9d2c6;min-height:46px;border-radius:12px;padding:7px 2px;font-size:15px}
+.choice[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink);font-weight:600}
+.dates{display:flex;overflow:auto;gap:8px;padding-bottom:6px;scrollbar-width:thin}.dates button{min-width:77px;display:grid;justify-items:center;gap:2px}.dates b{font-size:17px}
+.error{color:#972d17;font-weight:500}.ok{color:#1b7056;font-weight:700}
+label{display:grid;gap:6px;font-weight:600}input{padding:12px 14px;background:white;min-height:52px;border:1px solid #b9c6ba;border-radius:12px;width:100%;font-weight:400}
+.done{display:grid;justify-items:center;gap:16px;text-align:center;margin:16px 0}.done>svg{width:72px;height:72px;stroke-width:1.45}
+#feedback:empty{display:none}#feedback{color:#982e1c}.stamp{color:var(--spice);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+@media(max-width:365px){main{padding-inline:14px;gap:13px}.card img{width:68px;height:75px}.times{grid-template-columns:repeat(4,1fr)}.quantity{gap:6px}.btn{font-size:16px}.box{padding:12px}.spread{flex-wrap:wrap}.eyebrow{font-size:11px}}
+@media(min-width:650px){.hero{height:310px}}
+</style>
+<body>
+<div id="app"><main id="screen"></main><nav aria-label="Main navigation"></nav></div>
+<script>
+;(() => {
+'use strict'
+/* MODEL */
+const images={courtyard:'PHOTO:courtyard',plov:'PHOTO:plov',salad:'PHOTO:salad',shashlik:'PHOTO:shashlik',samsa:'PHOTO:samsa',tea:'PHOTO:tea'}
+const paths={
+ sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+ pin:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+ home:'M3 10L12 3l9 7v11h-6v-8H9v8H3z',menu:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',
+ calendar:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2',
+ clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 6v6l4 2',
+ arrow:'M5 19 19 5M6 5h13v13',back:'M20 12H4m7-7-7 7 7 7',next:'M9 6l6 6-6 6',
+ check:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M7 12l3 3 7-7',
+ minus:'M5 12h14',plus:'M5 12h14M12 5v14',trash:'M3 6h18m-12 0V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7'
+}
+const icon=name=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>'
+const photo=(name,style,alt)=>'<img alt="'+alt+'" class="'+style+'" src="'+images[name]+'">'
+const act=(label,action,extra='')=>'<button class="btn '+extra+'" data-act="'+action+'">'+label+icon('arrow')+'</button>'
+const circle=(title,what,action,disabled=false)=>'<button aria-label="'+title+'" class="round" data-act="'+action+'" '+(disabled?'disabled':'')+'>'+icon(what)+'</button>'
+const top=(title,back)=>'<header>'+(back?circle('Back','back',back):'')+'<h1>'+title+'</h1></header>'
+const pair=(a,b)=>'<div class="spread"><span>'+a+'</span><b>'+b+'</b></div>'
+const sub=text=>'<p class="eyebrow">'+text+'</p>'
+const main=document.getElementById('screen')
+const nav=document.querySelector('nav')
+const key='silk-road-kitchen.bookings.v1'
+let screenName='home', slot=startingSlot(), basket={}, checked=false, chosen=menu[0], quantity=1, records=[], pending='', latest='', warning='', contact={name:'',phone:''}
+try {records=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(records))throw Error()} catch {records=[];warning='Device storage unavailable. Keep this page open to retain your reservations.'}
+function save(next){
+ if(!warning)try{localStorage.setItem(key,JSON.stringify(next))}catch{warning='Storage unavailable. This reservation will only last until you close the page.'}
+ records=next
+}
+function step(id,value,min,max,title){
+ return '<div class="quantity">'+circle('Decrease '+title,min===0&&value===1?'trash':'minus','dec:'+id,value<=min)+'<b>'+value+'</b>'+circle('Increase '+title,'plus','inc:'+id,value>=max)+'</div>'
+}
+function home(){
+ return '<header class="spread"><div class="brand">'+icon('sun')+'Tashkent, Uzbekistan</div>'+icon('pin')+'</header>'+
+ '<h1 id="brand">Silk Road Kitchen</h1>'+photo('courtyard','hero','Sunlit tables in our courtyard')+
+ '<div class="row">'+icon('clock')+'<b>Open daily &nbsp; 11:00 – 23:00</b></div>'+
+ '<p class="muted">Reserve your table and choose your dishes at least two hours ahead. We’ll have them ready when you arrive.</p>'+
+ act('Book a table','book')+act('View menu','menu','outline')
+}
+function menuScreen(){
+ const count=portions(basket)
+ return top('Menu')+(count?act('View pre-order · '+count,'review'):'')+categories.map(cat=>'<section class="stack">'+sub(cat)+
+ menu.filter(d=>d.category===cat).map(d=>'<button class="card" data-act="dish:'+d.id+'">'+photo(d.id,'','')+'<span><b>'+d.name+'</b><small>'+d.prepMinutes+' min'+(basket[d.id]?' · '+basket[d.id]+' selected':'')+'</small><b class="price">'+money(d.priceUZS)+'</b></span>'+icon('next')+'</button>').join('')+'</section>').join('')+act(count?'View pre-order':'Book a table',count?'review':'book')
+}
+function details(){
+ const d=chosen,room=20-(basket[d.id]||0)
+ return top('Dish details','menu')+photo(d.id,'detail',d.name)+sub(d.category+'  /  '+d.prepMinutes+' min')+
+ pair('<h2>'+d.name+'</h2>',money(d.priceUZS))+'<p>'+d.description+'</p>'+
+ (room ? '<div class="spread"><b>Quantity</b>'+step('qty',quantity,1,room,d.name)+'</div>'+act('Add to pre-order','add'):'<p>20 portions selected.</p>'+act('View pre-order','review'))
+}
+function book(){
+ const early=canPreorder(slot),t=checked && findFreeTable(slot,records)
+ const other=checked && (!t||!early)?suggestSlot(slot,records,Date.now(),!!portions(basket)||!early):null
+ function choice(text,action,selected){return '<button class="choice" data-act="'+action+'" aria-pressed="'+selected+'">'+text+'</button>'}
+ return top('Book a table','home')+'<small>Tashkent time · Two-hour seating · Up to 8 guests</small>'+
+ sub('Date · '+dayLabel(slot.date))+'<div class="dates">'+days().map(d=>choice(dayLabel(d).replace(', ','<b>')+'</b>','date:'+d,slot.date===d)).join('')+'</div>'+
+ '<div class="spread"><b>Guests</b>'+step('guests',slot.guests,1,8,'guests')+'</div>'+sub('Arrival time')+
+ '<div class="times">'+times.map(v=>choice(v,'time:'+v,slot.time===v)).join('')+'</div>'+
+ (!checked?act('Check availability','check'):
+ '<section id="availability" class="box"><p class="'+(t?'ok':'error')+'">'+(t?'Table '+t.number+' available at '+slot.time:'No table available at this time.')+'</p>'+
+ (t&&!early?'<p>Food needs two hours’ notice. You can still reserve just the table.</p>':'')+
+ (other?act('Try '+dayLabel(other.date)+' · '+other.time,'try:'+other.date+'@'+other.time,'outline'):'')+
+ (t&&early?act('Choose dishes','menu'):'')+(t?act(portions(basket)?'View pre-order':'Table only','review','outline'):'')+'</section>')
+}
+function review(){
+ const list=orderItems(basket),early=canPreorder(slot)
+ return top(list.length?'Pre-order':'Review booking','book')+
+ '<b>'+dayLabel(slot.date)+' · '+slot.time+' · '+slot.guests+' guests</b>'+act('Change table details','book','outline')+
+ list.map(it=>'<div class="box">'+pair('<b>'+it.name+'</b>',money(subtotal(it)))+'<div class="spread"><small>'+money(it.priceUZS)+' each</small>'+step(it.id,it.quantity,0,20,it.name)+'</div></div>').join('')+
+ (list.length?'<div class="spread"><h2>Total</h2><h2>'+money(total(list))+'</h2></div>'+
+ (early?'<p class="muted">Kitchen starts at '+cookingStartTime(slot,list)+'.</p>':'<p class="error">Choose a later time or remove food to keep this table.</p>'+act('Remove food','clear','outline')):'')+
+ (early?act('Add dishes','menu','outline'):'')+
+ sub('Guest details')+'<small>Demo only. Use a sample name and phone number.</small>'+
+ '<label>Name<input name="name" autocomplete="off" placeholder="Guest name" maxlength="60"></label>'+
+ '<label>Phone<input name="phone" autocomplete="off" type="tel" placeholder="+998 00 000 00 00" maxlength="22"></label>'+
+ '<p id="feedback" role="alert"></p>'+((early||!list.length)?act('Confirm booking','confirm'):'')
+}
+function receipt(b){
+ const status=b.status==='cancelled'?'Cancelled':arrival(b)<=Date.now()?'Past':'Confirmed'
+ return '<section class="box">'+pair('<h2>'+b.reference+'</h2>','<span class="stamp">'+status+'</span>')+
+ '<strong>'+dayLabel(b.date)+' · '+b.time+'</strong><p>Table '+b.table+' · '+b.guests+' guests</p>'+
+ (b.preOrder?'<hr>'+b.preOrder.items.map(i=>pair(i.quantity+' × '+i.name,money(subtotal(i)))).join('')+
+ '<hr>'+pair('<b>Total</b>',money(b.preOrder.total))+(status==='Confirmed'?'<p class="muted">Kitchen · '+kitchenTicket(b)+'</p>':''):'')+'</section>'
+}
+function confirmed(){
+ const current=records.find(b=>b.reference===latest)
+ return '<div class="done">'+icon('check')+'<h1>Booking confirmed</h1></div>'+receipt(current)+act('My bookings','bookings')+act('Home','home','outline')
+}
+function bookings(){
+ return top('My bookings')+(!records.length?'<p class="muted">No reservations yet. Your tables and pre-orders will appear here.</p>':'')+
+ records.map(b=>receipt(b)+(b.status==='confirmed'&&arrival(b)>Date.now()?
+ (pending===b.reference?'<p class="error">Cancel '+b.reference+' and release this table?</p>'+act('Keep booking','keep')+act('Yes, cancel booking','cancel','outline danger'):act('Cancel booking','ask:'+b.reference,'outline')):'')).join('')+
+ act('Book a table','again')
+}
+const screens={home,book,menu:menuScreen,details,review,confirmed,bookings}
+function render(page=screenName,reset=false){
+ const scroll=window.scrollY
+ screenName=page
+ const tab=page==='details'?'menu':page==='confirmed'?'bookings':page
+ nav.innerHTML=[['home','home','Home'],['menu','menu','Menu'],['bookings','calendar','My bookings']].map(([id,sym,name])=>
+ '<button class="'+(tab===id?'selected':'')+'" data-act="'+id+'"><i>'+icon(sym)+(id==='menu'&&portions(basket)?'<sup>'+portions(basket)+'</sup>':'')+'</i>'+name+'</button>').join('')
+ main.innerHTML=(warning?'<p class="error">'+warning+'</p>':'')+screens[page]()
+ if(page==='book'){
+   const pick=main.querySelector('.dates [aria-pressed=true]')
+   if(pick)pick.parentElement.scrollLeft=pick.offsetLeft-135
+ }
+ if(page==='review')for(const el of main.querySelectorAll('input'))el.value=contact[el.name]
+ window.scrollTo(0,reset?0:scroll)
+}
+main.addEventListener('input',e=>{contact[e.target.name]=e.target.value})
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-act]')
+ if(!button||button.disabled)return
+ const [cmd,...parts]=button.dataset.act.split(':'),v=parts.join(':')
+ if(cmd==='inc'||cmd==='dec'){
+   const n=cmd==='inc'?1:-1
+   if(v==='guests'){slot.guests+=n;checked=false}
+   else if(v==='qty')quantity+=n
+   else basket=setQuantity(basket,v,basket[v]+n)
+   return render()
+ }
+ if(cmd==='date'||cmd==='time'){slot[cmd]=v;checked=false;return render()}
+ if(cmd==='check'){checked=true;render();window.scrollTo(0,document.body.scrollHeight);return}
+ if(cmd==='try'){[slot.date,slot.time]=v.split('@');checked=false;render();window.scrollTo(0,document.body.scrollHeight);return}
+ if(cmd==='dish'){chosen=menu.find(d=>d.id===v);quantity=1;return render('details',true)}
+ if(cmd==='add'){basket=setQuantity(basket,chosen.id,(basket[chosen.id]||0)+quantity);return render('menu',true)}
+ if(cmd==='clear'){basket={};return render()}
+ if(cmd==='review')return render(checked&&findFreeTable(slot,records)?'review':'book',true)
+ if(cmd==='confirm'){
+   try{
+     const reservation=confirmBooking(slot,contact,basket,records)
+     save([reservation,...records]);latest=reservation.reference;basket={};checked=false;contact={name:'',phone:''}
+     return render('confirmed',true)
+   }catch(error){document.getElementById('feedback').textContent=error.message;return}
+ }
+ if(cmd==='ask'){pending=v;render();window.scrollTo(0,Math.max(0,main.querySelector('[data-act="keep"]').offsetTop-220));return}
+ if(cmd==='cancel'){save(cancelBooking(records,pending));pending='';return render()}
+ if(cmd==='keep'){pending='';return render()}
+ if(cmd==='again'){slot=startingSlot();checked=false;return render('book',true)}
+ if(cmd in screens){pending='';render(cmd,true)}
+})
+render('home',true)
+})()
+</script>
+</body>
+</html>
