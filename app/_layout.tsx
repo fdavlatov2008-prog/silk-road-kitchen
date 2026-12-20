@@ -1,3 +1,4 @@
+import { Provider } from '../src/state'
 import { Tabs } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
 import { Feather } from '@expo/vector-icons'
@@ -7,7 +8,7 @@ const icon = (name: 'home' | 'book-open' | 'calendar') =>
   ({color}: {color:string}) => <Feather name={name} size={22} color={color}/>
 
 export default function Layout() {
-  return <>
+  return <Provider>
     <StatusBar style="dark"/>
     <Tabs backBehavior="history" screenOptions={{
       headerShown:false, tabBarActiveTintColor:ink, tabBarInactiveTintColor:muted,
@@ -19,5 +20,5 @@ export default function Layout() {
       <Tabs.Screen name="bookings" options={{title:'My bookings',tabBarIcon:icon('calendar')}}/>
       <Tabs.Screen name="book" options={{href:null,title:'Book a table'}}/>
     </Tabs>
-  </>
+  </Provider>
 }
