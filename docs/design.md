@@ -1,6 +1,6 @@
 # Design notes
 
-The handwritten drawings belong in wireframes/ and uml/. These notes describe the intended flow while the originals are being prepared.
+The [five notebook photos](README.md) show the guest screens, decision points and UML diagrams. The contact fields on the review screen and the two-hour pre-order rule are included in the working app.
 
 ## Guest journey
 Home → Book a table → Friday, 19:00, 4 people → Check availability. If full, choose an alternative and check again. Otherwise choose dishes → Menu → Plov → add 1 → Salad → add 2 → View pre-order → 75 000 UZS → enter demo contact → Confirm booking → My bookings.
