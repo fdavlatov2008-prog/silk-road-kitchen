@@ -9,7 +9,8 @@ import { useKitchen } from '../src/state'
 import Stepper from '../src/Stepper'
 
 export default function Menu(){
-  const {basket, setBasket}=useKitchen()
+  const {basket, setBasket, approved}=useKitchen()
+  const review=()=>router.navigate(approved?'/review':'/book')
   const [dish, select]=useState<MenuItem | null>(null)
   const [qty, change]=useState(1)
   const count = portions(basket)
@@ -27,7 +28,7 @@ export default function Menu(){
     </Page>
   }
   return <Page key="menu" title="Menu">
-    {count>0 && <Action label={'View pre-order · '+count} run={()=>router.navigate('/book')}/>}
+    {count>0 && <Action label={'View pre-order · '+count} run={review}/>}
     {categories.map(category=><View key={category} style={{gap:12}}>
       <Text style={s.eyebrow}>{category}</Text>
       {menu.filter(item=>item.category===category).map(item=>
@@ -41,6 +42,6 @@ export default function Menu(){
           <Feather name="chevron-right" size={19} color={ink}/>
         </Pressable>)}
     </View>)}
-    <Action label={count?'View pre-order':'Book a table'} run={()=>router.navigate('/book')}/>
+    <Action label={count?'View pre-order':'Book a table'} run={review}/>
   </Page>
 }

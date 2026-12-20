@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { ScrollView, Pressable, Text, View } from 'react-native'
 import { router } from 'expo-router'
 import { Action, Page, backHome, s } from '../src/ui'
@@ -14,8 +13,9 @@ function Choice({ value, selected, onChoose }:{value:string,selected:boolean,onC
 }
 
 export default function Book(){
-  const {slot, setSlot, bookings, basket}=useKitchen()
-  const [checked, setChecked]=useState(false)
+  const {slot, setSlot, bookings, basket, approved, setApproved}=useKitchen()
+  const checked=approved
+  const setChecked=setApproved
   const available=checked && findFreeTable(slot,bookings)
   const early = canPreorder(slot)
   const count = portions(basket)
@@ -43,7 +43,7 @@ export default function Book(){
       {available && !early && <Text style={s.note}>Food needs two hours’ notice. You can still reserve just the table.</Text>}
       {next && <Action outline label={'Try '+dayLabel(next.date)+' · '+next.time} run={()=>change(next)}/>}
       {available && early && <Action label="Choose dishes" run={()=>router.navigate('/menu')}/>}
-      {available && <Action outline label={count?'View pre-order':'Table only'} run={()=>router.navigate('/menu')}/>}
+      {available && <Action outline label={count?'View pre-order':'Table only'} run={()=>router.navigate('/review')}/>}
     </View>}
   </Page>
 }

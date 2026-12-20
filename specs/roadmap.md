@@ -22,9 +22,9 @@ Each phase has its own plan, requirements and validation checklist. Checkmarks t
 
 ## Phase 4 — [Pre-order and confirmation](2026-12-20-pre-order/plan.md)
 
-- [ ] Build quantity, subtotal and sum functions.
-- [ ] Calculate kitchen start from the longest parallel preparation.
-- [ ] Add review, a table-only path and a numbered confirmation.
+- [x] Build quantity, subtotal and sum functions.
+- [x] Calculate kitchen start from the longest parallel preparation.
+- [x] Add review, a table-only path and a numbered confirmation.
 
 ## Phase 5 — [My bookings](2026-12-20-bookings/plan.md)
 

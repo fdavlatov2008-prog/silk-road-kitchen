@@ -40,6 +40,7 @@ export type Booking = Slot & {
   table: number
   customer: Customer
   status: BookingStatus
+  preOrder?: PreOrder
 }
 
 export const tables: Table[] = [
@@ -92,4 +93,50 @@ export function suggestSlot(slot:Slot, bookings:Booking[], now=Date.now(), food=
     if (free) return free
   }
   return undefined
+}
+
+export type OrderItem = { id:string, name:string, quantity:number, priceUZS:number, prepMinutes:number }
+export type PreOrder = { items:OrderItem[], total:number, startTime:string }
+
+export function orderItems(basket:Basket):OrderItem[] {
+  return menu.filter(dish=>basket[dish.id]>0).map(dish=>({
+    id:dish.id, name:dish.name, quantity:basket[dish.id],
+    priceUZS:dish.priceUZS, prepMinutes:dish.prepMinutes
+  }))
+}
+export const subtotal = (item:OrderItem) => item.quantity * item.priceUZS
+export const total = (items:OrderItem[]) => items.reduce((sum,item)=>sum+subtotal(item),0)
+export function cookingStartTime(slot:Slot, items:OrderItem[]){
+  const maxMinutes = Math.max(0, ...items.map(item=>item.prepMinutes))
+  return new Date(arrival(slot)+(300-maxMinutes)*minute).toISOString().slice(11,16)
+}
+export function confirmBooking(slot:Slot, customer:Customer, basket:Basket, bookings:Booking[], now=Date.now()):Booking {
+  const table = findFreeTable(slot,bookings,now)
+  if (!table) throw Error('That table is no longer available. Choose a different time.')
+  const phone=customer.phone.replace(/[\s()-]/g,'')
+  if (customer.name.trim().length<2) throw Error('Enter a name with at least two letters.')
+  if (!/^\+?\d{9,15}$/.test(phone)) throw Error('Enter a phone number with 9 to 15 digits.')
+  for (const [id,qty] of Object.entries(basket)) {
+    if (!menu.some(d=>d.id===id) || !Number.isInteger(qty) || qty<=0 || qty>20)
+      throw Error('Choose 1 to 20 portions of a listed dish.')
+  }
+  const items = orderItems(basket)
+  if (items.length && !canPreorder(slot, now)) throw Error('Pre-orders need two hours. Change the time or reserve a table only.')
+  const booking:Booking={
+    ...slot, reference:'SR-'+(104+bookings.length), status:'requested',
+    customer:{name:customer.name.trim(),phone}, table:table.number
+  }
+  if (items.length) booking.preOrder = {items, total:total(items), startTime:cookingStartTime(slot,items)}
+  booking.status='confirmed'
+  return booking
+}
+
+export function kitchenTicket(booking:Booking) {
+  if (booking.status !== 'confirmed' || !booking.preOrder) return undefined
+  const food = booking.preOrder.items.map(item=>item.quantity+' × '+item.name).join(', ')
+  return 'Start at '+booking.preOrder.startTime+' · '+food
+}
+export function cancelBooking(bookings:Booking[], reference:string, now=Date.now()):Booking[] {
+  return bookings.map(b=>b.reference===reference && b.status==='confirmed' && arrival(b)>now ?
+    {...b,status:'cancelled' as const} : b)
 }

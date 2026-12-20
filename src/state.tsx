@@ -5,7 +5,10 @@ function useDraft() {
   const [basket, setBasket] = useState<Basket>({})
   const [slot,setSlot] = useState(()=>startingSlot())
   const [bookings,setBookings] = useState<Booking[]>([])
-  return {basket, setBasket, slot, setSlot, bookings, setBookings}
+  const [approved,setApproved]=useState(false)
+  const [latest,setLatest]=useState<Booking | null>(null)
+  const save = async (next:Booking[])=>setBookings(next)
+  return {basket, setBasket, slot, setSlot, bookings, save, approved, setApproved, latest,setLatest}
 }
 const Context = createContext<ReturnType<typeof useDraft> | null>(null)
 export function Provider({children}:{children:ReactNode}){

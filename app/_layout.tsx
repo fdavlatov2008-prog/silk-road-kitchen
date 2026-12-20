@@ -19,6 +19,8 @@ export default function Layout() {
       <Tabs.Screen name="menu" options={{title:'Menu',tabBarIcon:icon('book-open')}}/>
       <Tabs.Screen name="bookings" options={{title:'My bookings',tabBarIcon:icon('calendar')}}/>
       <Tabs.Screen name="book" options={{href:null,title:'Book a table'}}/>
+      <Tabs.Screen name="review" options={{href:null,title:'Pre-order'}}/>
+      <Tabs.Screen name="confirmed" options={{href:null,title:'Booking confirmed'}}/>
     </Tabs>
   </Provider>
 }
