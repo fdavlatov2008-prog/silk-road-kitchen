@@ -10,9 +10,9 @@ Each phase has its own plan, requirements and validation checklist. Checkmarks t
 
 ## Phase 2 — [Menu and dish details](2026-12-20-menu/plan.md)
 
-- [ ] Add a typed MenuItem catalog and bundled images.
-- [ ] Group the list by category and open the selected dish.
-- [ ] Implement portion selection and keep the draft while switching tabs.
+- [x] Add a typed MenuItem catalog and bundled images.
+- [x] Group the list by category and open the selected dish.
+- [x] Implement portion selection and keep the draft while switching tabs.
 
 ## Phase 3 — [Table availability](2026-12-20-tables/plan.md)
 
