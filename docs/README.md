@@ -1,5 +1,8 @@
-Put photos of your design here:
+# Design and screenshots
 
-- docs/wireframes/  — one photo per screen, and one photo of the user flow
-- docs/uml/class-diagram.png
-- docs/uml/sequence-diagram.png
+- [Screen flow and UML notes](design.md)
+- [Validation](checks.md)
+- [Home screenshot](home.jpg)
+- [Example confirmation](confirmation.jpg)
+
+Hand-drawn originals go in wireframes/ (one photo per screen plus the flow) and uml/ (class-diagram.png and sequence-diagram.png). The screenshots show the running browser edition.
