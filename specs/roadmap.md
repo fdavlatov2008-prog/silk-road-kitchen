@@ -16,9 +16,9 @@ Each phase has its own plan, requirements and validation checklist. Checkmarks t
 
 ## Phase 3 — [Table availability](2026-12-20-tables/plan.md)
 
-- [ ] Model a table, a guest, a slot and the reservation lifecycle.
-- [ ] Build the date, party and time controls with availability feedback.
-- [ ] Use two-hour seatings and recheck the slot before accepting.
+- [x] Model a table, a guest, a slot and the reservation lifecycle.
+- [x] Build the date, party and time controls with availability feedback.
+- [x] Use two-hour seatings and recheck the slot before accepting.
 
 ## Phase 4 — [Pre-order and confirmation](2026-12-20-pre-order/plan.md)
 
